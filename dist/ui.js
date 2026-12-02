@@ -7,10 +7,8 @@ function requireElement(selector) {
 export const retryButton = requireElement("#retry-button");
 export const formMessage = requireElement("#form-message");
 export const recipeForm = requireElement("#recipe-form");
-// Элементы сортировки
 export const sortKeySelect = requireElement("#sort-key");
 export const sortDirectionSelect = requireElement("#sort-direction");
-// Элементы формы редактирования
 export const editRecipeForm = requireElement("#edit-recipe-form");
 export const editRecipeId = requireElement("#edit-recipe-id");
 export const editRecipeTitle = requireElement("#edit-recipe-title");
@@ -21,12 +19,18 @@ export const editRecipeIngredients = requireElement("#edit-recipe-ingredients");
 export const editRecipeInstructions = requireElement("#edit-recipe-instructions");
 export const editMessage = requireElement("#edit-message");
 export const cancelEditButton = requireElement("#cancel-edit");
+// Новые элементы пагинации и недавних рецептов
+export const pagination = requireElement("#pagination");
+export const prevPageButton = requireElement("#prev-page");
+export const nextPageButton = requireElement("#next-page");
+export const pageInfo = requireElement("#page-info");
+export const recentRecipesContainer = requireElement("#recent-recipes");
 function isValidUrl(url) {
     try {
         const parsed = new URL(url);
         return parsed.protocol === "http:" || parsed.protocol === "https:";
     }
-    catch (_) {
+    catch {
         return false;
     }
 }
@@ -49,7 +53,6 @@ export function renderRecipes(recipes, containerId) {
         container.innerHTML = "<p>Рецепты не найдены</p>";
         return;
     }
-    updateCategoryCounts(recipes);
     recipes.forEach((recipe) => {
         const card = document.createElement("div");
         card.className = "recipe-card";
@@ -66,12 +69,30 @@ export function renderRecipes(recipes, containerId) {
       <p>Порции: ${recipe.servings} | Время: ${recipe.cookingTime} мин.</p>
       <p>Ингредиенты: ${recipe.ingredients.join(", ")}</p>
       <p>${recipe.instructions}</p>
-      <button class="fav-btn" data-action="favorite" data-id="${recipe.id}">${recipe.favorite ? "Из избранного" : "В избранное"}</button>
-      <button class="edit-btn" data-action="edit" data-id="${recipe.id}">Редактировать</button>
-      <button class="delete-btn" data-action="delete" data-id="${recipe.id}">Удалить</button>
+      <button type="button" class="fav-btn" data-action="favorite" data-id="${recipe.id}">${recipe.favorite ? "Из избранного" : "В избранное"}</button>
+      <button type="button" class="details-btn" data-action="details" data-id="${recipe.id}" style="margin-left: 8px;">Подробнее</button>
+      <button type="button" class="edit-btn" data-action="edit" data-id="${recipe.id}" style="margin-left: 8px;">Редактировать</button>
+      <button type="button" class="delete-btn" data-action="delete" data-id="${recipe.id}" style="margin-left: 8px;">Удалить</button>
     `;
         container.appendChild(card);
     });
+}
+export function renderRecentRecipes(recipes) {
+    recentRecipesContainer.replaceChildren();
+    if (recipes.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "Вы пока не открывали рецепты.";
+        recentRecipesContainer.append(message);
+        return;
+    }
+    for (const recipe of recipes) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.action = "details";
+        button.dataset.id = recipe.id;
+        button.textContent = recipe.title;
+        recentRecipesContainer.append(button);
+    }
 }
 export function getFilter() {
     const searchInput = document.getElementById("search");

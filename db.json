@@ -28,6 +28,66 @@
       "instructions": "Взболтать, налить, пожарить.",
       "favorite": false,
       "id": "P0tupZw"
+    },
+    {
+      "title": "Паста",
+      "category": "Ужин",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "спагетти"
+      ],
+      "instructions": "йцукенгшщ",
+      "favorite": false,
+      "id": "CPzrGXh"
+    },
+    {
+      "title": "Борщ",
+      "category": "Обед",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "йцукенгшнекуцй"
+      ],
+      "instructions": "ЙФЦУЫКВЕАПНГРШЩНПЕАВКЫ",
+      "favorite": false,
+      "id": "55GMrRK"
+    },
+    {
+      "title": "Пюре",
+      "category": "Ужин",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "фяычвапрол"
+      ],
+      "instructions": "фцуыквенгнеавкыуф",
+      "favorite": false,
+      "id": "DivYT7E"
+    },
+    {
+      "title": "Брауни",
+      "category": "Десерт",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "йцукенгшорпмс"
+      ],
+      "instructions": "ячсмитьт",
+      "favorite": false,
+      "id": "8f4ve1C"
+    },
+    {
+      "title": "Чизкейк",
+      "category": "Десерт",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "фцуыквенгшщгнеавы"
+      ],
+      "instructions": "ФЫЦУВКЕАПНРГШЩ",
+      "favorite": false,
+      "id": "odgRFqf"
     }
   ]
 }

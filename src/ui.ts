@@ -10,11 +10,9 @@ export const retryButton = requireElement<HTMLButtonElement>("#retry-button");
 export const formMessage = requireElement<HTMLParagraphElement>("#form-message");
 export const recipeForm = requireElement<HTMLFormElement>("#recipe-form");
 
-// Элементы сортировки
 export const sortKeySelect = requireElement<HTMLSelectElement>("#sort-key");
 export const sortDirectionSelect = requireElement<HTMLSelectElement>("#sort-direction");
 
-// Элементы формы редактирования
 export const editRecipeForm = requireElement<HTMLFormElement>("#edit-recipe-form");
 export const editRecipeId = requireElement<HTMLInputElement>("#edit-recipe-id");
 export const editRecipeTitle = requireElement<HTMLInputElement>("#edit-recipe-title");
@@ -26,11 +24,18 @@ export const editRecipeInstructions = requireElement<HTMLTextAreaElement>("#edit
 export const editMessage = requireElement<HTMLParagraphElement>("#edit-message");
 export const cancelEditButton = requireElement<HTMLButtonElement>("#cancel-edit");
 
+// Новые элементы пагинации и недавних рецептов
+export const pagination = requireElement<HTMLDivElement>("#pagination");
+export const prevPageButton = requireElement<HTMLButtonElement>("#prev-page");
+export const nextPageButton = requireElement<HTMLButtonElement>("#next-page");
+export const pageInfo = requireElement<HTMLSpanElement>("#page-info");
+export const recentRecipesContainer = requireElement<HTMLDivElement>("#recent-recipes");
+
 function isValidUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
     return parsed.protocol === "http:" || parsed.protocol === "https:";
-  } catch (_) {
+  } catch {
     return false;
   }
 }
@@ -57,8 +62,6 @@ export function renderRecipes(recipes: Recipe[], containerId: string): void {
     return;
   }
 
-  updateCategoryCounts(recipes);
-
   recipes.forEach((recipe) => {
     const card = document.createElement("div");
     card.className = "recipe-card";
@@ -77,13 +80,34 @@ export function renderRecipes(recipes: Recipe[], containerId: string): void {
       <p>Порции: ${recipe.servings} | Время: ${recipe.cookingTime} мин.</p>
       <p>Ингредиенты: ${recipe.ingredients.join(", ")}</p>
       <p>${recipe.instructions}</p>
-      <button class="fav-btn" data-action="favorite" data-id="${recipe.id}">${recipe.favorite ? "Из избранного" : "В избранное"}</button>
-      <button class="edit-btn" data-action="edit" data-id="${recipe.id}">Редактировать</button>
-      <button class="delete-btn" data-action="delete" data-id="${recipe.id}">Удалить</button>
+      <button type="button" class="fav-btn" data-action="favorite" data-id="${recipe.id}">${recipe.favorite ? "Из избранного" : "В избранное"}</button>
+      <button type="button" class="details-btn" data-action="details" data-id="${recipe.id}" style="margin-left: 8px;">Подробнее</button>
+      <button type="button" class="edit-btn" data-action="edit" data-id="${recipe.id}" style="margin-left: 8px;">Редактировать</button>
+      <button type="button" class="delete-btn" data-action="delete" data-id="${recipe.id}" style="margin-left: 8px;">Удалить</button>
     `;
 
     container.appendChild(card);
   });
+}
+
+export function renderRecentRecipes(recipes: Recipe[]): void {
+  recentRecipesContainer.replaceChildren();
+
+  if (recipes.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "Вы пока не открывали рецепты.";
+    recentRecipesContainer.append(message);
+    return;
+  }
+
+  for (const recipe of recipes) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.action = "details";
+    button.dataset.id = recipe.id;
+    button.textContent = recipe.title;
+    recentRecipesContainer.append(button);
+  }
 }
 
 export function getFilter(): RecipeFilter {
@@ -95,7 +119,7 @@ export function getFilter(): RecipeFilter {
 
   return {
     query: searchInput?.value || "",
-    category: (categorySelect?.value as any) || "Все",
+    category: (categorySelect?.value as RecipeFilter["category"]) || "Все",
     favoritesOnly: favsCheckbox?.checked || false,
     maxTime30: timeCheckbox?.checked || false,
     sortByTime: sortCheckbox?.checked || false,
@@ -103,7 +127,7 @@ export function getFilter(): RecipeFilter {
 }
 
 export function renderMessage(text: string): void {
-  const recipelist = document.getElementById("recipe-list"); 
+  const recipelist = document.getElementById("recipe-list");
   if (recipelist) {
     recipelist.innerHTML = `<p>${text}</p>`;
   }
